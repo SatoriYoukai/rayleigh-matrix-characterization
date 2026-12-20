@@ -1,0 +1,766 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=29mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Siyuan Li},pdftitle={A recursive characterization of Rayleigh matrices}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\adj}{adj}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\R}{\mathbb R}
+\title{A recursive characterization of Rayleigh matrices}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a finite recursive test for the Rayleigh property of a complex
+matrix, answering Question~3.3 of Borcea, Br\"and\'en and Liggett.
+For an irreducible matrix, a partition into two sets of size at least
+two with rank-one off-diagonal blocks reduces the test to two smaller
+matrices. In the irreducible case without such a partition,
+the alternatives up to diagonal similarity are a Hermitian matrix and
+a real matrix with a coefficient sign condition on opposite cofactors.
+The key step shows that a real irreducible Rayleigh matrix without
+a cut is diagonally symmetrizable if a cofactor changes sign in the
+positive orthant.
+We also construct a rational Rayleigh matrix of order ten whose
+associated measure has a generating polynomial that fails log-concavity
+on the positive orthant and a non-Lorentzian homogenization.
+In a separate example of order thirteen, the conditional inclusion
+probability of one coordinate decreases from rank four to rank five.
+The question of ultra-log-concavity of the rank sequence remains open.
+\end{abstract}
+
+\section{The characterization}
+
+For an $n\times n$ complex matrix $A$, write $A[S,T]$ for the submatrix
+in rows $S$ and columns $T$, and $A[S]=A[S,S]$. Put $D(x)=\diag(x)$ and
+\[
+ F_A(x)=\det(A+D(x))=\sum_{S\subseteq[n]}\det A[S^c]\,x^S,
+ \qquad G_A(x)=\adj(A+D(x)),
+\]
+where $x^S=\prod_{i\in S}x_i$ and $\det A[\varnothing]=1$.
+A $P$-matrix has strictly positive real principal minors. Following
+\cite[Definitions~2.5 and~3.1]{BBL}, a matrix is \emph{Rayleigh} if it
+is a $P$-matrix and
+\begin{equation}\label{ray}
+ (\partial_i F_A)(\partial_j F_A)-F_A\,\partial_i\partial_j F_A\ge0
+ \qquad (x\in(0,\infty)^n,\ i\ne j).
+\end{equation}
+The case $i=j$ is automatic by multiaffinity. The probability measure
+$\mu_A(S)=\det A[S^c]/\det(A+I)$ has generating polynomial
+$F_A(x)/F_A(\one)$, so normalization has no effect on the test.
+
+Borcea, Br\"and\'en and Liggett \cite[Theorem~3.3]{BBL} characterize
+this property by requiring $A+D(x)$ to be a GKK matrix for every
+$x\ge0$. Their Question~3.3 asks for a description of all Rayleigh
+matrices. We eliminate the family of diagonal perturbations from the
+test.
+
+A matrix is \emph{irreducible} if the directed graph with arcs
+$i\to j$ for $A_{ij}\ne0$ is strongly connected. A \emph{cut} is
+a partition into two sets of size at least two such that both
+off-diagonal blocks have rank at most one. For an irreducible matrix
+both ranks at a cut equal one. Diagonal similarities below use
+invertible diagonal matrices over $\mathbb C$, and transposes do
+not include conjugation.
+
+\begin{theorem}\label{main}
+Start with a complex $P$-matrix $A$. The following rules are necessary
+and sufficient for $A$ to be Rayleigh.
+\begin{enumerate}
+\item If $A$ is reducible, every principal block indexed by a strongly
+connected component must be Rayleigh.
+\item If $A$ is irreducible with a cut, choose any cut and write
+\[
+ A=\begin{pmatrix}P&uv^\tr\\ wr^\tr&Q\end{pmatrix},
+ \qquad p_0=r^\tr P^{-1}u,\qquad q_0=v^\tr Q^{-1}w .
+\]
+Require $0<p_0q_0<1$ and require both matrices
+\begin{equation}\label{children}
+ P^+=\begin{pmatrix}P&q_0u\\r^\tr&1\end{pmatrix},
+ \qquad Q^+=\begin{pmatrix}Q&p_0w\\v^\tr&1\end{pmatrix}
+\end{equation}
+to be Rayleigh.
+\item If $A$ is irreducible without a cut, require that $A$ be
+diagonally similar to at least one of the following matrices.
+\begin{enumerate}
+\item A Hermitian matrix.
+\item A real matrix $H$ such that for each $i\ne j$ all nonzero
+coefficients of $(G_H)_{ij}$ and $(G_H)_{ji}$, taken together,
+have the same sign. This sign may depend on the pair.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+The $P$-matrix requirement is understood at every step. The recursion
+strictly decreases the order. Even the diagonal similarities in the
+last rule can be tested by finitely many comparisons. For reality,
+make the entries along a spanning tree of the underlying undirected
+graph equal to one, choosing one nonzero orientation per edge.
+If any real representative exists, this normalization can be made
+from it by a real scaling, and the result is unique. Real diagonal
+similarity multiplies opposite cofactors by factors of the same sign.
+For the Hermitian test, check for symmetric support and solve
+$h_i A_{ij}=h_j\overline{A_{ji}}$ for positive $h_i$ by propagating
+ratios along the tree and checking all entries. The required scaling
+has diagonal $\sqrt{h_i}$.
+
+Cuts also occur in the study of principal-minor equivalence.
+Chatterjee, Ghosh, Gurjar and Raj \cite[Theorem~1.1]{CGGR}
+characterize that equivalence for irreducible matrices using cut
+transposes. For two matrices with nonzero off-diagonal entries and
+a common cut, Aravind et al.\ \cite[Lemma~5.7]{ACGGRS} reduce
+equivalence to tests on each side enlarged by one index from the
+other side. In \eqref{children} the extra coordinate is chosen to
+simulate the full range of diagonal perturbations on the opposite
+side. A related question concerning real stability of $F_A$,
+Question~3.4 of \cite{BBL}, was answered by Al Ahmadieh
+\cite[Corollary~7.3]{AA} using Hermitian representatives of the
+irreducible blocks.
+
+The second result concerns a stronger property of the associated
+measure. We use the definition of Br\"and\'en and Huh
+\cite[Definition~4.20]{BH}. A measure is Lorentzian if the degree-$n$
+homogenization of its generating polynomial is Lorentzian.
+
+\begin{theorem}\label{example}
+There is a rational Rayleigh matrix $C$ of order ten for which $F_C$
+fails log-concavity on the positive orthant and $\mu_C$ is not
+Lorentzian.
+\end{theorem}
+
+By \cite[Proposition~4.22]{BH}, a Lorentzian measure has an
+ultra-log-concave rank sequence. Question~3.1 of \cite{BBL} asks
+whether for every Rayleigh matrix $A$ the sequence
+\[
+ \binom nk^{-1}\sum_{|S|=k}\mu_A(S),\qquad 0\le k\le n,
+\]
+is log-concave. Theorem~\ref{example} rules out a Lorentzian
+strengthening and leaves Question~3.1 open.
+For general Rayleigh measures, failure of ultra-log-concavity
+is already known \cite[Section~7, Counterexample~1]{BBL}.
+The example there has zero coefficients, whereas every coefficient
+indexed by a subset is strictly positive for a $P$-matrix.
+
+\section{Inverse entries and cuts}
+
+For $x\ge0$ all principal minors of $A+D(x)$ are positive by expansion
+in the diagonal variables. Write $R(x)=(A+D(x))^{-1}$.
+Differentiating the determinant and inverse gives
+\begin{equation}\label{inverse}
+ \partial_i\log F_A=R_{ii},\qquad
+ \partial_j R_{ik}=-R_{ij}R_{jk},\qquad
+ -\partial_i\partial_j\log F_A=R_{ij}R_{ji}.
+\end{equation}
+Thus \eqref{ray} requires nonnegative opposite products, also on the
+closed orthant by continuity. In particular $R_{ii}>0$ by the
+principal cofactor formula. Block triangularization by strongly
+connected components factors $F_A$ in disjoint variables, proving
+the first rule.
+
+Suppose henceforth that $A$ is irreducible. Each $(G_A)_{ij}$ with
+$i\ne j$ is a nonzero polynomial. Indeed, take a shortest path from
+$i$ to $j$ and consider the monomial using exactly the diagonal
+variables off the path. In the minor deleting row $j$ and column $i$,
+a contributing term must contain a path from $i$ to $j$ on the
+remaining vertices. It must use every one of them by minimality.
+The order is forced by distance from $i$ along a shortest path, so
+there is a single nonzero product. Call a positive field \emph{generic}
+if every minor of $R$ that is not identically zero is nonzero there.
+These fields form a dense open set, since the minors are rational
+functions. In particular all entries are nonzero there.
+
+For any bipartition, block inversion preserves both off-diagonal
+ranks. Indeed, the upper right block of the inverse is the original
+upper right block multiplied on the left by the negative inverse of
+the first diagonal block and on the right by an inverse Schur
+complement. The lower left block has the analogous formula. It follows
+that $R(x)$ and $A$ have exactly the same cuts.
+
+\subsection{Replacing a side of a cut by one coordinate}
+
+Use the notation of the second rule and put
+\[
+ p(x)=r^\tr(P+D(x))^{-1}u,\qquad
+ q(y)=v^\tr(Q+D(y))^{-1}w.
+\]
+Both functions tend to zero as all their respective arguments tend to
+infinity. The Schur complement and the rank-one determinant formula give
+\begin{equation}\label{couple}
+ F_A(x,y)=F_P(x)F_Q(y)(1-p(x)q(y)).
+\end{equation}
+In particular $1-pq$ is positive real. Suppose first that $A$ is
+Rayleigh. For each $i$ on the first side, $\partial_{x_i}\log F_A$
+is nonincreasing in every $y_j$ and tends to
+$\partial_{x_i}\log F_P$ as $y=t\one$ tends to infinity. Thus every
+$x_i$ derivative of $\log(1-pq)$ is nonnegative. Exchanging sides
+gives the same conclusion for the $y_j$ derivatives. Hence $pq$
+is nonincreasing in each variable and nonnegative by its limit.
+If $pq$ vanished identically, all mixed log derivatives across the
+cut would vanish, contradicting \eqref{inverse} at a generic field.
+This proves $0<p_0q_0<1$.
+
+Whenever this scalar condition holds, we may assume $p_0,q_0>0$
+by replacing $u,v$ with $cu,v/c$ for a suitable nonzero complex $c$.
+This fixes $P^+$ and changes $Q^+$ by diagonal similarity. Setting
+one field to zero shows that $p,q$ are real, and in the present
+direction both are nonnegative and nonincreasing. By continuity
+$q(t\one)$ attains every value in $(0,q_0]$.
+
+Write $z$ for the extra coordinate in $P^+$. Then
+\begin{equation}\label{marker}
+ F_{P^+}(x,z)=F_P(x)(1+z-q_0p(x))
+             =F_A(x,0)/F_Q(0)+zF_P(x).
+\end{equation}
+All coefficients are strictly positive, proving the $P$ condition.
+For $z\ge0$ take $y$ with $q(y)=q_0/(1+z)$. By \eqref{couple}
+and \eqref{marker} the two determinants differ by a positive
+factor independent of $x$. This handles all pairs within $x$.
+For a pair involving $z$ we have
+\begin{equation}\label{markerpair}
+ \partial_{x_i}\partial_z\log F_{P^+}
+   =\frac{q_0\partial_{x_i}p}{(1+z-q_0p)^2}\le0.
+\end{equation}
+The proof for $Q^+$ interchanges the two sides.
+
+Conversely, assume the scalar condition and the two smaller tests.
+Again normalize $p_0,q_0>0$. Equation~\eqref{markerpair} and its
+counterpart show that $p,q$ are nonincreasing and hence nonnegative
+by their limits. For fixed $y$ with $q(y)>0$, set $z=q_0/q(y)-1$
+and use the same matching of log derivatives. For $q(y)=0$ let
+$z\to\infty$ in \eqref{marker} after division by $1+z$.
+The limit is $F_P(x)>0$ with convergence of its derivatives, as
+required by \eqref{couple}. The other side works identically.
+Finally
+\[
+ \partial_{x_i}\partial_{y_j}\log F_A
+    =-\frac{(\partial_{x_i}p)(\partial_{y_j}q)}{(1-pq)^2}\le0.
+\]
+This proves the second rule.
+
+\section{Irreducible matrices without a cut}
+
+Both alternatives of the third rule suffice. Diagonal similarity
+preserves $F_A$, and for a Hermitian matrix the products in
+\eqref{inverse} are squared moduli. For the real alternative they
+are nonnegative because $R=G_A/F_A$ in the chosen representation.
+We prove necessity throughout this section under the assumptions
+that $A$ is irreducible, Rayleigh and has no cut.
+
+\subsection{Reduction to real entries}
+
+At a generic field put $B=R(x)$. All $B_{ij}B_{ji}$ are strictly
+positive. If $n\ge4$, we use the following principal-minor theorem
+of Loewy \cite{Loewy} in the form given in \cite[Theorem~4.1(b)]{AA}.
+For an irreducible matrix of order at least four over a field, if
+there is no cut, every matrix over that field with the same principal
+minors is diagonally similar to the given matrix or its transpose.
+Apply it over $\mathbb C$ to $A$ and $\overline A$, which have
+identical principal minors by reality. As the field $x$ is real,
+either $\overline B=\Lambda B\Lambda^{-1}$ or $\overline B=\Lambda B^\tr\Lambda^{-1}$
+for some invertible diagonal $\Lambda$.
+
+In the first case every oriented triangle product $B_{ij}B_{jk}B_{ki}$
+is real. Make the first row real by diagonal similarity.
+The first column is then real by positivity of opposite products.
+Triangles through the first vertex force all other entries to be real.
+In the second case $\Lambda_{ii}/\Lambda_{jj}=\overline{B_{ij}}/B_{ji}>0$,
+so a common scalar makes $\Lambda$ positive. Transposing the relation
+gives $B^*=\Lambda^{-1}B\Lambda$. Hence
+\[
+ (\Lambda^{-1/2}B\Lambda^{1/2})^*
+ =\Lambda^{1/2}B^*\Lambda^{-1/2}
+ =\Lambda^{-1/2}B\Lambda^{1/2},
+\]
+which gives a Hermitian representative.
+
+For $n=3$ the two oriented triangle products have real sum by
+expanding $\det B=1/F_A(x)$, and their product is positive.
+Thus they are real or are complex conjugates. In the real case
+the preceding normalization works. In the conjugate case make the
+first row and column conjugate by matching the moduli in each
+opposite pair with a positive diagonal scaling. Cancelling those
+entries in the triangle relation gives $B_{23}=\overline{B_{32}}$
+in that scaling. For $n\le2$ the diagonal and the one possible
+opposite pair suffice. In all cases $A=B^{-1}-D(x)$ inherits
+the same type of representative.
+
+We can therefore assume $A$ is real. If no off-diagonal entry of
+$G_A$ takes both signs on the positive orthant, each such polynomial
+has all its nonzero coefficients of one sign. Indeed, for a coefficient
+of $x^S$, put $x_i=t$ on $S$ and $x_i=t^{-1}$ elsewhere. The chosen
+monomial has uniquely largest exponent $|S|$ in $t$.
+The signs for opposite entries agree by \eqref{inverse} at a generic
+field. It remains to prove that a sign change forces diagonal
+similarity to a symmetric matrix.
+
+\subsection{A triangle identity from a sign change}
+
+Join two fields of opposite signs for the chosen cofactor by changing
+one coordinate at a time. We may perturb both endpoints slightly so
+that the cofactor is nonzero at every intermediate corner. Each
+corner condition excludes the zero set of a nonzero polynomial in
+the two endpoints. On one segment the sign changes, and the changing
+coordinate differs from the two indices of the cofactor since its
+variables exclude those indices. Relabel so that $R_{12}$ changes
+sign as $x_3$ increases. This occurs between two fixed increments
+$0$ and $h_*>0$ from the lower endpoint, and persists on an open
+neighborhood of that endpoint.
+
+At a generic point of this neighborhood let $B=R(x)$. An increase
+$h\ge0$ in coordinate $k$ changes $B$ by the rank-one inverse formula
+\begin{equation}\label{update}
+ B'_{ij}=B_{ij}-zB_{ik}B_{kj},\qquad
+ z=\frac{h}{1+hB_{kk}}\in[0,1/B_{kk}).
+\end{equation}
+For $k=3$ the affine expression $B'_{12}$ has a simple zero in the
+interior of this interval. At that zero $B'_{21}$ must also vanish,
+since otherwise their product becomes negative on one side.
+Equating the roots gives
+\begin{equation}\label{triangle}
+ B_{12}B_{23}B_{31}=B_{21}B_{32}B_{13}.
+\end{equation}
+The equality holds on a nonempty open set, so it is a rational
+identity in $x$. It remains true after any fixed diagonal similarity.
+
+Let $X=\{1,2,3\}$. By \eqref{triangle} we can make $B[X]$ symmetric
+by real diagonal similarity. Indeed, match the first row and column
+on $X$ by positive scaling and cancel their entries in the identity.
+The triangle product is positive since $B_{12}/(B_{13}B_{32})>0$
+and opposite products are positive. Thus sign changes at vertices
+make all three edges positive. Write
+\begin{equation}\label{root}
+ B_{ij}=p_i p_j\quad(i,j\in X,\ i\ne j),\qquad
+ p_i>0,\qquad p_3^2=\frac{B_{13}B_{32}}{B_{12}}>B_{33}.
+\end{equation}
+Here one takes the indicated positive square root and sets
+$p_i=B_{i3}/p_3$ for $i=1,2$. The strict inequality expresses
+that the zero occurs at $z=1/p_3^2$ inside the allowed interval.
+All scalings will be held fixed during each update. They multiply
+minors by nonzero constants and preserve genericity.
+
+\subsection{How proportional columns give a cut}
+
+We record the argument that will turn two local degeneracies into
+cuts. For a set $Y$ of at least two vertices and a vertex $k\notin Y$,
+let $E$ be the set of all $d\notin Y$ for which $B[Y,d]$ is
+proportional to $B[Y,k]$. Here a single index in a submatrix denotes
+a singleton.
+
+\begin{lemma}\label{extend}
+At a generic field, suppose the same set $E$ is obtained by testing
+proportionality of $B[d,Y]$ to $B[k,Y]$. If $|E|\ge2$, then
+$E,E^c$ is a cut.
+\end{lemma}
+\begin{proof}
+For $d\in E\setminus\{k\}$ write $B[Y,d]=\lambda_d B[Y,k]$.
+All two-row minors certifying this dependence vanish identically
+as functions of the field by genericity. Given $r\notin E\cup Y$,
+choose two rows $I\subseteq Y$ with
+$\det(B[I,k],B[I,r])\ne0$. Update coordinate $r$ in
+\eqref{update}. The minor in rows $I$ and columns $k,d$ stays zero.
+Subtracting $\lambda_d$ times its first column from its second gives
+\[
+ 0=-z(B_{rd}-\lambda_d B_{rk})\det(B[I,k],B[I,r]).
+\]
+Hence the original proportionality holds on all rows outside $E$.
+The transpose argument gives the reverse rank bound.
+Both sides have at least two vertices, and cuts of $B$ are cuts of $A$.
+\end{proof}
+
+\subsection{The vertices outside the triangle}
+
+For $l\notin X$ set
+\[
+ a_i=B_{il}/p_i,\qquad b_i=B_{li}/p_i\qquad (i\in X).
+\]
+We have $a_i b_i>0$. Apply \eqref{triangle} after an update at $l$,
+and cancel the common factors from \eqref{root}. Writing $\prod_{\rm cyc}$
+for the product over $(1,2),(2,3),(3,1)$ gives
+\[
+ \prod_{\rm cyc}(1-za_i b_j)=\prod_{\rm cyc}(1-zb_i a_j).
+\]
+The linear coefficient says $\sum_{\rm cyc}(a_i b_j-b_i a_j)=0$,
+so the three points $(a_i,b_i)$ are collinear. Dividing the quadratic
+coefficient equality by $\prod_i a_i b_i$ gives the same collinearity
+for $(1/a_i,1/b_i)$.
+
+If the $a_i$ are constant, update coordinate $3$. For $i=1,2$ the
+entries joining $i$ and $l$ become
+\[
+ p_i a_3(1-zp_3^2),\qquad p_i(b_i-zp_3^2 b_3).
+\]
+At the interior zero in \eqref{root} the second must vanish as well,
+giving $b_i=b_3$. Transposition handles constant $b_i$. In every
+case $a_i=a_j$ if and only if $b_i=b_j$, since a vertical or
+horizontal line through two distinct points forces one coordinate
+to be constant.
+
+If all three points are distinct and neither coordinate is constant,
+write $b_i=\alpha a_i+\beta$ and $1/b_i=\gamma/a_i+\delta$,
+with $\alpha\ne0$. The polynomial
+$(\alpha t+\beta)(\gamma+\delta t)-t$ has three distinct roots and
+degree at most two. Its coefficients give $\delta=\beta=0$, so
+$a$ and $b$ are proportional.
+
+Consequently, if $a,b$ are not proportional, two points coincide,
+say those indexed by $i,j$. Let $k$ be the third vertex of $X$.
+In Lemma~\ref{extend} use $Y=\{i,j\}$ with this $k$. For every
+exterior vertex the column test is equality of its two $a$ coordinates
+and the row test is equality of its two $b$ coordinates.
+The sets therefore agree and contain both $k$ and $l$, contradicting
+the absence of a cut. This proves proportionality for every $l$.
+
+The proportionality factors are positive. By diagonal scaling at each
+exterior vertex we can now make $B[X,l]=B[l,X]^\tr$ simultaneously.
+Suppose two distinct exterior vertices $l,r$ satisfy $B_{lr}\ne B_{rl}$.
+Update $r$ by a sufficiently small positive amount. The triangle
+stays symmetric, its edges stay positive, and the strict inequality
+in \eqref{root} persists. The field stays generic by openness.
+Thus the argument just given applies again, and with
+$u=B[X,l]$, $v=B[X,r]$ the two vectors
+\[
+ u-zB_{rl}v,\qquad u-zB_{lr}v
+\]
+must be proportional. Their coefficient determinant in $u,v$ is
+nonzero, forcing $u,v$ to be dependent. Use Lemma~\ref{extend}
+at the original field with $Y=X$ and $k=l$. The column and row
+tests agree by the simultaneous scaling, and both $l$ and $r$ lie
+in $E$. This again gives a cut.
+
+We conclude that $B$ is symmetric in the chosen scaling. Inverting
+and subtracting the diagonal field proves the Hermitian alternative
+for $A$, completing the proof of Theorem~\ref{main}.
+
+\section{A Rayleigh matrix with a non-Lorentzian measure}
+
+For a matrix $A$ of order $N$ put
+\[
+ Q_A(t,z)=\det(tI_N+D(z)A)
+     =\sum_{S\subseteq[N]}\det A[S]\,t^{N-|S|}z^S .
+\]
+Br\"and\'en and Huh \cite[Theorem~4.15]{BH} prove that $Q_A$ is
+Lorentzian for every $M$-matrix. We will show that this conclusion
+fails for Rayleigh matrices, even with all principal minors positive.
+
+On specializing $z=s\one$, the coefficient of $t^k s^{N-k}$
+in $Q_A$ is $\det(A+I)\sum_{|S|=k}\mu_A(S)$.
+The multivariate Lorentzian condition imposes additional constraints
+before this specialization.
+
+We first relate the two conventions for indexing minors.
+Given any Rayleigh matrix $A$, put $C=A^{-1}$. For $z>0$,
+with $z^{-1}$ denoting coordinatewise inversion,
+\begin{equation}\label{dual}
+ F_C(z)=\frac{Q_A(1,z)}{\det A}
+       =\frac{\prod_i z_i}{\det A}\, F_A(z^{-1}).
+\end{equation}
+The first equality gives strictly positive coefficients, so $C$ is a
+$P$-matrix. For distinct $i,j$ the mixed log derivative of $F_C$
+equals that of $F_A$ at $z^{-1}$ times $z_i^{-2}z_j^{-2}$, proving
+that $C$ is Rayleigh. The homogenized generating polynomial of
+$\mu_C$ is exactly $Q_A(t,z)/Q_A(1,\one)$.
+
+\subsection{Replacing each coordinate by a block}
+
+Let $B=(b_{ij})$ be a real symmetric positive definite matrix of
+order $g$ with unit diagonal. Put
+\[
+ \delta_i=\frac{1}{(B^{-1})_{ii}},\qquad
+ \rho_i=1-\delta_i=b_{iT}B[T]^{-1}b_{Ti},
+ \qquad T=[g]\setminus\{i\}.
+\]
+The last formula is the Schur complement identity, with value zero
+for empty $T$. Thus $0<\delta_i\le1$. Let $J_m=\one_m\one_m^\tr$
+and let $L_m$ have ones on and below the diagonal and zeros above.
+Choose positive integers $m_i$ with sum $N$. Define $A$ in blocks by
+\begin{equation}\label{block}
+ A_{ii}=\delta_i L_{m_i}+\rho_i J_{m_i},\qquad
+ A_{ij}=b_{ij}\one_{m_i}\one_{m_j}^\tr\quad(i\ne j).
+\end{equation}
+In particular all individual diagonal entries of $A$ are one.
+
+\begin{proposition}\label{blockprop}
+Every matrix in \eqref{block} is Rayleigh.
+\end{proposition}
+\begin{proof}
+Write $d_{ij}$ for the nonnegative field on the $j$th coordinate
+in block $i$ and set
+\[
+ G_i=\delta_i L_{m_i}+D(d_i),\qquad
+ K_i=G_i+\rho_i J_{m_i},\qquad
+ p_i=\prod_{j=1}^{m_i}\frac{d_{ij}}{\delta_i+d_{ij}} .
+\]
+Solving $G_i u=\one$ by forward substitution gives
+\[
+ 1-\delta_i\sum_{k=1}^j u_k
+   =\prod_{k=1}^j\frac{d_{ik}}{\delta_i+d_{ik}},
+ \qquad t_i=\one^\tr G_i^{-1}\one=(1-p_i)/\delta_i .
+\]
+The determinant and inverse formulas for rank-one updates give
+\[
+ \det K_i=\det G_i(1+\rho_i t_i)>0,\qquad
+ \psi_i=\one^\tr K_i^{-1}\one
+       =\frac{t_i}{1+\rho_i t_i}=\frac{1-p_i}{1-\rho_i p_i}.
+\]
+Hence $0<\psi_i\le1$ and $\psi_i$ is nonincreasing in each field
+of its block.
+
+Let $K$ be block diagonal with blocks $K_i$, let $U$ have the block
+indicator vectors as columns and let $\Psi=\diag(\psi_i)$.
+Then $A+D(d)=K+U(B-I_g)U^\tr$ and $U^\tr K^{-1}U=\Psi$.
+Factoring $\det K$ and using $\det(I+XY)=\det(I+YX)$ yields
+\begin{equation}\label{factor}
+ F_A(d)=\left(\prod_i\det K_i\,\psi_i\right)\det M,\qquad
+ M=B+\Psi^{-1}-I_g\succeq B\succ0 .
+\end{equation}
+At zero field $\psi_i=1$ and $\det K_i=\delta_i^{m_i-1}$.
+Any principal submatrix has the same block formulas on its nonempty
+blocks, with the original parameters $\delta_i,\rho_i$ and shorter
+lengths $\ell_i$. Since the factorization only used
+$\delta_i+\rho_i=1$ and $0<\delta_i\le1$ for these parameters,
+the corresponding minor equals
+$\det B[S]\prod_{i\in S}\delta_i^{\ell_i-1}>0$, where $S$ indexes
+the nonempty blocks.
+
+For coordinates $a,b$ in distinct blocks $i,j$, differentiation of
+\eqref{factor} gives
+\[
+ \partial_a\partial_b\log F_A
+   =-\big((M^{-1})_{ij}\big)^2
+      \partial_a(\psi_i^{-1})\,\partial_b(\psi_j^{-1})\le0.
+\]
+For a pair inside block $i$, fix the fields outside that block.
+Let $H$ be the principal matrix of $A+D(d)$ on the union of the
+other blocks, indexed at block level by $T=[g]\setminus\{i\}$.
+Write $U_T,K_T$ for the corresponding restrictions.
+Then $U_T^\tr H^{-1}U_T=M[T]^{-1}$. Indeed, if $HY=U_T$ and
+$V=U_T^\tr Y$, multiplication by $U_T^\tr K_T^{-1}$ gives
+$V+\Psi[T](B[T]-I)V=\Psi[T]$. Thus eliminating $H$ gives the
+Schur complement
+\[
+ G_i+(\rho_i-\theta_i)J_{m_i},\qquad
+ \theta_i=b_{iT}M[T]^{-1}b_{Ti}.
+\]
+Since $M[T]\succeq B[T]\succ0$, inverse order gives
+$0\le\theta_i\le\rho_i$, also valid with $\theta_i=0$ for empty $T$.
+The determinant of the Schur complement is
+\[
+ \frac{1-\theta_i}{\delta_i}
+ \left(\prod_j(\delta_i+d_{ij})\right)(1-\eta_i p_i),
+ \qquad \eta_i=\frac{\rho_i-\theta_i}{1-\theta_i}\in[0,1).
+\]
+Only the last factor contributes to the mixed log derivative within
+the block. For distinct $a,b$ it contributes
+\[
+ -\frac{\eta_i\,\partial_a\partial_b p_i}{1-\eta_i p_i}
+ -\frac{\eta_i^2(\partial_a p_i)(\partial_b p_i)}{(1-\eta_i p_i)^2}
+ \le0,
+\]
+since $p_i$ is a product of nonnegative increasing one-variable
+functions. This proves the required inequalities on the whole orthant.
+\end{proof}
+
+\subsection{The quadratic obstruction}
+
+\begin{proof}[Proof of Theorem~\ref{example}]
+For $A=(a_{ij})$ with unit diagonal set $W=(a_{ij}a_{ji})$,
+using individual coordinates. We use the quadratic test in the
+proof of \cite[Theorem~4.15, p.~882]{BH}. For clarity, the Hessian
+of $\partial_t^{N-2}Q_A/(N-2)!$ is
+\[
+ \begin{pmatrix}
+ N(N-1)&(N-1)\one_N^\tr\\
+ (N-1)\one_N&J_N-W
+ \end{pmatrix},
+\]
+as follows from the terms with $|S|\le2$ in $Q_A$.
+The Schur complement of the positive leading entry is $J_N/N-W$.
+If $Q_A$ is Lorentzian, every quadratic derivative has at most one
+positive eigenvalue by \cite[the discussion after Theorem~2.25]{BH}.
+Thus necessarily $W-J_N/N\succeq0$.
+
+For \eqref{block}, the off-diagonal entries of $W$ are $\rho_i$
+within block $i$ and $b_{ij}^2$ between blocks $i,j$.
+For $x\in\R^g$ let $\widehat x$ equal $x_i/m_i$ throughout block $i$.
+Summing over the blocks gives
+\[
+ \widehat x^\tr W\widehat x
+  =\sum_{i,j} b_{ij}^2 x_i x_j
+    -\sum_i \delta_i(1-1/m_i)x_i^2 .
+\]
+Choose
+\[
+ B=\begin{pmatrix}1&r&r\\ r&1&s\\ r&s&1\end{pmatrix},
+ \qquad r=\frac{3999}{4000},\quad s=\frac{39961}{40000},
+ \qquad (m_1,m_2,m_3)=(4,3,3).
+\]
+Here $1-r^2>0$ and
+$\det B=(1-s)(1+s-2r^2)=7761/320000000000>0$, so $B$ is positive
+definite. Dividing $\det B$ by the complementary principal minors gives
+\[
+ (\delta_1,\delta_2,\delta_3)
+ =\left(\frac{199}{15992200},\frac{7761}{159980000},
+         \frac{7761}{159980000}\right).
+\]
+Take $x=(-2,1,1)^\tr$. The block values of $\widehat x$ are
+$-1/2,1/3,1/3$ and its coordinates sum to zero. Therefore
+\begin{align*}
+ \widehat x^\tr(W-J_{10}/10)\widehat x
+ &=6-8r^2+2s^2-3\delta_1-\tfrac43\delta_2\\
+ &=-\frac{313425388281}{511686431200000000}<0 .
+\end{align*}
+Thus $Q_A$ is not Lorentzian. By Proposition~\ref{blockprop} and
+\eqref{dual}, $C=A^{-1}$ is a rational Rayleigh matrix of order ten
+with the asserted failure for $\mu_C$.
+Moreover, \eqref{inverse} applied to $C$ gives
+$\nabla^2\log F_C(0)=-W$, since $C^{-1}=A$.
+Its quadratic form is strictly positive on $\widehat x$.
+By continuity the same holds at $\varepsilon\one$ for every
+sufficiently small $\varepsilon>0$, proving the failure of
+log-concavity in the interior.
+\end{proof}
+
+\section{A marginal conditioned on the rank}\label{marginal}
+
+The block construction also gives an example concerning the
+conditional distribution within each rank. Here rank means the
+cardinality of the sampled subset.
+
+\begin{proposition}\label{drop}
+There is a real Rayleigh matrix $M$ of order thirteen such that,
+for $S$ drawn from $\mu_M$, a distinguished coordinate $e$ satisfies
+\[
+ \Pr(e\in S\mid |S|=4)=\frac{3864853714}{4836853069}
+ >
+ \frac{16882496250}{21394491749}=\Pr(e\in S\mid |S|=5).
+\]
+\end{proposition}
+\begin{proof}
+Index the five blocks by $0,1,2,3,4$. Set
+\[
+ b=\frac{999}{1000},\qquad B=(1-b)I_5+bJ_5,\qquad
+ d_i=\frac1{(B^{-1})_{ii}},\qquad D=\diag(\sqrt{d_i}).
+\]
+Since $0<b<1$, $B$ is positive definite. The matrix $B_0=DB^{-1}D$
+is positive definite with unit diagonal, and
+$B_0^{-1}=D^{-1}BD^{-1}$ gives $\delta_i=d_i$ for the construction
+in \eqref{block}. Apply that construction with base $B_0$ and sizes
+$(m_0,\ldots,m_4)=(1,3,3,3,3)$ to obtain $A$. Write $e$ for the
+only coordinate of block zero.
+
+Let $L$ be diagonal with value $1/(m_i d_i)$ throughout block $i$,
+and set $C=LA$. Proposition~\ref{blockprop} gives the Rayleigh
+property of $A$. The identity
+$F_C(z)=\det(L)F_A(L^{-1}z)$ shows that $C$ is Rayleigh as well,
+since the change of variables and the multiplier are positive.
+By \eqref{dual}, $M=C^{-1}$ is Rayleigh and the measure of
+\cite{BBL} is $\mu_M(S)=\det C[S]/\det(I+C)$.
+
+Let $F(t,u)=\sum_S \det C[S]\,t^{|S|}u^{\one_{\{e\in S\}}}$.
+Write $H_0=1+ut$ and $H_i=(1+t/3)^3$ for $i>0$. For a selection
+meeting exactly the blocks in $T$, with $\ell_i$ coordinates
+in block $i\in T$, the principal-minor formula in the proof of
+Proposition~\ref{blockprop} gives
+\[
+ \det C[S]=\det B_0[T]\prod_{i\in T}
+ \frac{d_i^{\ell_i-1}}{(m_i d_i)^{\ell_i}} .
+\]
+Summing over nonempty selections in each occupied block and using
+$\det B_0[T]=\det(B^{-1}[T])\prod_{i\in T}d_i$ yields
+\[
+ F(t,u)=\sum_T\det(B^{-1}[T])\prod_{i\in T}(H_i-1)
+   =\frac{\det(B+\diag(H_i-1))}{\det B}.
+\]
+Set $Y=(1+t/3)^3-b$. The numerator is the determinant of
+$\diag(1-b+ut,Y,Y,Y,Y)+bJ_5$. Expanding the rank-one update gives
+\[
+ (\det B)F(t,u)=Y^4+4b(1-b)Y^3+ut(Y^4+4bY^3).
+\]
+For explicit coefficient extraction put
+\[
+ c_{j,k}=[t^k]Y^j
+  =3^{-k}\sum_{a=0}^j\binom ja(-b)^{j-a}\binom{3a}{k}.
+\]
+The weights at rank $k$ excluding and including $e$, respectively,
+up to a common factor, are
+\[
+ U_k=c_{4,k}+4b(1-b)c_{3,k},\qquad
+ V_k=c_{4,k-1}+4b c_{3,k-1}.
+\]
+The sum above gives
+\[
+ \begin{array}{c|rr}
+ k& 10^{15}3^k U_k&10^{15}3^k V_k\\ \hline
+ 4&81647945820000000&324647711976000000\\
+ 5&324863675928000000&1215539730000000000
+ \end{array}
+\]
+and $V_k/(U_k+V_k)$ gives the stated probabilities.
+\end{proof}
+
+The drop compares one inclusion probability at two ranks.
+It gives no violation of ultra-log-concavity of the rank sequence.
+
+\section*{Scope of the formalization}
+The accompanying Lean~4 sources target the concrete matrix $A$ of
+order ten in the proof of Theorem~\ref{example}.
+The statement of \texttt{Rayleigh.counterexample} includes unit
+diagonal, positivity of all principal minors and of $\det(A+I)$,
+positivity and normalization of the weights of $\mu_A$, and the
+Rayleigh derivative inequalities for its generating polynomial at
+every nonnegative field. It also includes the zero coordinate sum,
+exact quadratic value and strict inequality for the witness
+$\widehat x$. The recursive characterization, the general block
+construction, the passage to $\mu_{A^{-1}}$, the conclusions about
+log-concavity and Lorentzian polynomials, and the example of order
+thirteen are proved here on paper.
+
+\paragraph{AI disclosure.}
+Siyuan Li set the research goals and acceptance criteria.
+OpenAI Codex with GPT models developed the proofs in this paper,
+wrote the manuscript and the Lean code, and conducted the internal
+reviews. There has been no independent human verification.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{AA}
+A.~Al Ahmadieh,
+\emph{The fiber of the principal minor map},
+\href{https://arxiv.org/abs/2309.00806v2}{arXiv:2309.00806v2},
+Theorem~4.1 and Corollary~7.3.
+\bibitem{ACGGRS}
+A.~Aravind, A.~Chatterjee, S.~Ghosh, R.~Gurjar, R.~Raj and C.~Saha,
+\emph{Learning read-once determinants and the principal minor
+assignment problem},
+\href{https://arxiv.org/abs/2603.04255}{arXiv:2603.04255}, Lemma~5.7.
+\bibitem{BBL}
+J.~Borcea, P.~Br\"and\'en and T.~M.~Liggett,
+\emph{Negative dependence and the geometry of polynomials},
+\href{https://doi.org/10.1090/S0894-0347-08-00618-8}{J.~Amer. Math.
+Soc. \textbf{22} (2009), 521--567}.
+Numbering follows
+\href{https://arxiv.org/abs/0707.2340v2}{arXiv:0707.2340v2}.
+\bibitem{BH}
+P.~Br\"and\'en and J.~Huh,
+\emph{Lorentzian polynomials},
+\href{https://doi.org/10.4007/annals.2020.192.3.4}{Ann. of Math.
+\textbf{192} (2020), 821--891}.
+\bibitem{CGGR}
+A.~Chatterjee, S.~Ghosh, R.~Gurjar and R.~Raj,
+\emph{Characterizing and testing principal minor equivalence of matrices},
+\href{https://arxiv.org/abs/2410.01961v1}{arXiv:2410.01961v1},
+Theorem~1.1.
+\bibitem{Loewy}
+R.~Loewy,
+\emph{Principal minors and diagonal similarity of matrices},
+\href{https://doi.org/10.1016/0024-3795(86)90015-7}{Linear Algebra
+Appl. \textbf{78} (1986), 23--64}.
+\end{thebibliography}
+\end{document}
