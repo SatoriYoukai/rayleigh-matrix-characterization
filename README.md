@@ -10,7 +10,7 @@ for complex P-matrices. At a cut, a single extra coordinate on either side encod
 
 A ten-dimensional example has a Rayleigh generating polynomial that fails log-concavity in the positive orthant. Its homogenization fails the Lorentzian condition. In a separate example of order thirteen, the probability of including a particular coordinate decreases when one conditions on rank five instead of rank four. Neither example resolves Question 3.1 on ultra-log-concavity of the rank sequence.
 
-For general Rayleigh measures, a drop in the probability of including one coordinate appeared in [Borcea, Brändén and Liggett, Counterexample 2](https://arxiv.org/pdf/0707.2340v2#page=43) and [Kahn and Neiman, Theorem 28 and Proposition 29](https://arxiv.org/pdf/0712.3507v3#page=13). Those examples assign zero weight to some subsets. The thirteen-dimensional example here comes from complementary principal minors of a P-matrix and assigns strictly positive weight to every subset.
+For general Rayleigh measures, a drop in the probability of including one coordinate appeared in [Borcea, Brändén and Liggett, Counterexample 2](https://arxiv.org/pdf/0707.2340v2#page=43) and [Kahn and Neiman, Proposition 29](https://arxiv.org/pdf/0712.3507v3#page=14). Those examples assign zero weight to some subsets. The thirteen-dimensional example here comes from complementary principal minors of a P-matrix and assigns strictly positive weight to every subset.
 
 ## Verification
 

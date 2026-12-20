@@ -18,25 +18,37 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We give a finite recursive test for the Rayleigh property of a complex
-matrix, answering Question~3.3 of Borcea, Br\"and\'en and Liggett.
-For an irreducible matrix, a partition into two sets of size at least
-two with rank-one off-diagonal blocks reduces the test to two smaller
-matrices. In the irreducible case without such a partition,
-the alternatives up to diagonal similarity are a Hermitian matrix and
-a real matrix with a coefficient sign condition on opposite cofactors.
-The key step shows that a real irreducible Rayleigh matrix without
-a cut is diagonally symmetrizable if a cofactor changes sign in the
-positive orthant.
-We also construct a rational Rayleigh matrix of order ten whose
-associated measure has a generating polynomial that fails log-concavity
-on the positive orthant and a non-Lorentzian homogenization.
-In a separate example of order thirteen, the conditional inclusion
-probability of one coordinate decreases from rank four to rank five.
-The question of ultra-log-concavity of the rank sequence remains open.
+We give a finite recursive test for the complex matrices $A$ with
+positive principal minors for which $\det(A+\diag x)$ satisfies the Rayleigh inequalities
+throughout the positive orthant. This answers Question~3.3 of Borcea,
+Br\"and\'en and Liggett. In an irreducible block, a partition into
+two parts of size at least two with rank-one off-diagonal blocks
+is called a cut. At a cut one scalar inequality and two smaller
+matrices suffice. Each smaller matrix replaces one side of the cut
+by a single coordinate. Without a cut, the
+block must be diagonally similar either to a Hermitian matrix or
+to a real matrix $H$ for which the nonzero coefficients in each
+pair of opposite off-diagonal cofactors of $H+\diag x$ have a common
+sign. The key step shows that if a cofactor changes sign in the
+positive orthant, a real irreducible Rayleigh matrix without a cut
+must be diagonally similar to a symmetric matrix.
+
+A block construction gives two Rayleigh matrices. For a rational
+example of order ten, the generating polynomial of the associated
+measure fails to be log-concave on the
+positive orthant and its homogenization fails to be Lorentzian.
+For the example of order thirteen, the conditional probability that a
+sampled set contains a fixed coordinate is smaller at size five than
+at size four. Whether every Rayleigh matrix gives an ultra-log-concave rank
+sequence (Question~3.1) remains open.
 \end{abstract}
 
 \section{The characterization}
+
+Suppose we sample a subset of $[n]$ with probability proportional to
+the principal minor of a $P$-matrix $A$ on the complementary set. Which
+matrices make the inclusion events of distinct indices negatively
+correlated even when we give each index an arbitrary positive weight?
 
 For an $n\times n$ complex matrix $A$, write $A[S,T]$ for the submatrix
 in rows $S$ and columns $T$, and $A[S]=A[S,S]$. Put $D(x)=\diag(x)$ and
@@ -54,13 +66,19 @@ is a $P$-matrix and
 \end{equation}
 The case $i=j$ is automatic by multiaffinity. The probability measure
 $\mu_A(S)=\det A[S^c]/\det(A+I)$ has generating polynomial
-$F_A(x)/F_A(\one)$, so normalization has no effect on the test.
+$F_A(x)/F_A(\one)$. Under the external field $x>0$, the weight
+of $S$ becomes $\mu_A(S)x^S$ before normalization. The inclusion
+probabilities of $i$ and of the pair $i,j$ are then
+$x_i\partial_i F_A/F_A$ and $x_ix_j\partial_i\partial_j F_A/F_A$.
+Thus negative correlation in every such field is exactly \eqref{ray}.
 
 Borcea, Br\"and\'en and Liggett \cite[Theorem~3.3]{BBL} characterize
-this property by requiring $A+D(x)$ to be a GKK matrix for every
-$x\ge0$. Their Question~3.3 asks for a description of all Rayleigh
-matrices. We eliminate the family of diagonal perturbations from the
-test.
+this property by requiring the principal minors of $A+D(x)$ to
+satisfy the Hadamard--Fischer--Kotelyansky inequalities for every
+$x\ge0$. Positive definite Hermitian matrices and nonsingular
+$M$-matrices both pass this test. Question~3.3 of \cite{BBL} asks for a
+description of all Rayleigh matrices. We give a finite test that
+eliminates the family of diagonal perturbations.
 
 A matrix is \emph{irreducible} if the directed graph with arcs
 $i\to j$ for $A_{ij}\ne0$ is strongly connected. A \emph{cut} is
@@ -124,10 +142,25 @@ Question~3.4 of \cite{BBL}, was answered by Al Ahmadieh
 \cite[Corollary~7.3]{AA} using Hermitian representatives of the
 irreducible blocks.
 
-The second result concerns a stronger property of the associated
-measure. We use the definition of Br\"and\'en and Huh
-\cite[Definition~4.20]{BH}. A measure is Lorentzian if the degree-$n$
-homogenization of its generating polynomial is Lorentzian.
+\subsection{Rank sequences and conditional probabilities}
+
+Write $r_k=\Pr_{\mu_A}(|S|=k)$ for the probability of rank $k$.
+Question~3.1 of \cite{BBL} asks whether the rank sequence of every
+Rayleigh matrix is ultra-log-concave, that is, whether
+\[
+ \frac{r_k}{\binom nk}
+ =\frac{1}{\binom nk}\sum_{|S|=k}\mu_A(S),\qquad 0\le k\le n,
+\]
+is log-concave in $k$. For general Rayleigh measures the answer
+is negative \cite[Section~7, Counterexample~1]{BBL}. That example
+assigns weight zero to some sets, whereas $\mu_A$ gives positive
+weight to every set.
+
+One way to prove ultra-log-concavity would be to show that $\mu_A$
+is Lorentzian \cite[Proposition~4.22]{BH}. This means that the
+degree-$n$ homogenization of its generating polynomial is Lorentzian
+\cite[Definition~4.20]{BH}. The following example rules out this
+approach.
 
 \begin{theorem}\label{example}
 There is a rational Rayleigh matrix $C$ of order ten for which $F_C$
@@ -135,20 +168,18 @@ fails log-concavity on the positive orthant and $\mu_C$ is not
 Lorentzian.
 \end{theorem}
 
-By \cite[Proposition~4.22]{BH}, a Lorentzian measure has an
-ultra-log-concave rank sequence. Question~3.1 of \cite{BBL} asks
-whether for every Rayleigh matrix $A$ the sequence
-\[
- \binom nk^{-1}\sum_{|S|=k}\mu_A(S),\qquad 0\le k\le n,
-\]
-is log-concave. Theorem~\ref{example} rules out a Lorentzian
-strengthening and leaves Question~3.1 open.
-For general Rayleigh measures, failure of ultra-log-concavity
-is already known \cite[Section~7, Counterexample~1]{BBL}.
-The example there has zero coefficients, whereas every coefficient
-indexed by a subset is strictly positive for a $P$-matrix.
+The same construction gives a different failure in
+Proposition~\ref{drop}. For a matrix of order thirteen, a particular
+index is less likely to belong to a random five-element set than to
+a random four-element set under the corresponding conditional laws.
+This compares probabilities \emph{within} ranks. Neither example
+settles Question~3.1 about the rank totals.
 
 \section{Inverse entries and cuts}
+
+The inverse of the perturbed matrix serves two purposes. It turns
+each Rayleigh inequality into a sign condition on two entries, and
+it preserves the ranks of both off-diagonal blocks across any cut.
 
 For $x\ge0$ all principal minors of $A+D(x)$ are positive by expansion
 in the diagonal variables. Write $R(x)=(A+D(x))^{-1}$.
@@ -195,8 +226,13 @@ infinity. The Schur complement and the rank-one determinant formula give
 \begin{equation}\label{couple}
  F_A(x,y)=F_P(x)F_Q(y)(1-p(x)q(y)).
 \end{equation}
-In particular $1-pq$ is positive real. Suppose first that $A$ is
-Rayleigh. For each $i$ on the first side, $\partial_{x_i}\log F_A$
+In particular $1-pq$ is positive real. Up to the factor $F_Q(y)$,
+the first side sees the field $y$ only through the scalar $q(y)$.
+This is why one new variable can replace the entire second side.
+We must determine the range of the scalar and account for pairs
+of indices on opposite sides.
+
+Suppose first that $A$ is Rayleigh. For each $i$ on the first side, $\partial_{x_i}\log F_A$
 is nonincreasing in every $y_j$ and tends to
 $\partial_{x_i}\log F_P$ as $y=t\one$ tends to infinity. Thus every
 $x_i$ derivative of $\log(1-pq)$ is nonnegative. Exchanging sides
@@ -207,7 +243,7 @@ cut would vanish, contradicting \eqref{inverse} at a generic field.
 This proves $0<p_0q_0<1$.
 
 Whenever this scalar condition holds, we may assume $p_0,q_0>0$
-by replacing $u,v$ with $cu,v/c$ for a suitable nonzero complex $c$.
+by replacing $u,v$ with $cu,v/c$, where $c=1/p_0$.
 This fixes $P^+$ and changes $Q^+$ by diagonal similarity. Setting
 one field to zero shows that $p,q$ are real, and in the present
 direction both are nonnegative and nonincreasing. By continuity
@@ -253,6 +289,13 @@ are nonnegative because $R=G_A/F_A$ in the chosen representation.
 We prove necessity throughout this section under the assumptions
 that $A$ is irreducible, Rayleigh and has no cut.
 
+In orders at least four we use Loewy's theorem to reduce to
+Hermitian and real representatives. The difficulty in the real case
+is that two opposite entries of the inverse could change sign
+together. We show that a simultaneous crossing forces symmetry on
+a triangle after diagonal scaling. Any obstruction to extending this
+symmetry to the other vertices would produce a cut.
+
 \subsection{Reduction to real entries}
 
 At a generic field put $B=R(x)$. All $B_{ij}B_{ji}$ are strictly
@@ -270,7 +313,9 @@ In the first case every oriented triangle product $B_{ij}B_{jk}B_{ki}$
 is real. Make the first row real by diagonal similarity.
 The first column is then real by positivity of opposite products.
 Triangles through the first vertex force all other entries to be real.
-In the second case $\Lambda_{ii}/\Lambda_{jj}=\overline{B_{ij}}/B_{ji}>0$,
+In the second case
+$\Lambda_{ii}/\Lambda_{jj}=\overline{B_{ij}}/B_{ji}
+=|B_{ij}|^2/(B_{ij}B_{ji})>0$,
 so a common scalar makes $\Lambda$ positive. Transposing the relation
 gives $B^*=\Lambda^{-1}B\Lambda$. Hence
 \[
@@ -333,8 +378,8 @@ Let $X=\{1,2,3\}$. By \eqref{triangle} we can make $B[X]$ symmetric
 by real diagonal similarity. Indeed, match the first row and column
 on $X$ by positive scaling and cancel their entries in the identity.
 The triangle product is positive since $B_{12}/(B_{13}B_{32})>0$
-and opposite products are positive. Thus sign changes at vertices
-make all three edges positive. Write
+and opposite products are positive. Hence conjugating by a diagonal matrix with entries $\pm1$
+to make $B_{12}$ and $B_{13}$ positive also makes $B_{23}$ positive. Write
 \begin{equation}\label{root}
  B_{ij}=p_i p_j\quad(i,j\in X,\ i\ne j),\qquad
  p_i>0,\qquad p_3^2=\frac{B_{13}B_{32}}{B_{12}}>B_{33}.
@@ -347,8 +392,10 @@ minors by nonzero constants and preserve genericity.
 
 \subsection{How proportional columns give a cut}
 
-We record the argument that will turn two local degeneracies into
-cuts. For a set $Y$ of at least two vertices and a vertex $k\notin Y$,
+To obtain a cut we need proportionality on a whole block.
+The next lemma lets us test it on just a few rows, provided that
+testing the corresponding columns gives the same set of indices.
+For a set $Y$ of at least two vertices and a vertex $k\notin Y$,
 let $E$ be the set of all $d\notin Y$ for which $B[Y,d]$ is
 proportional to $B[Y,k]$. Here a single index in a submatrix denotes
 a singleton.
@@ -380,16 +427,22 @@ For $l\notin X$ set
 \[
  a_i=B_{il}/p_i,\qquad b_i=B_{li}/p_i\qquad (i\in X).
 \]
-We have $a_i b_i>0$. Apply \eqref{triangle} after an update at $l$,
+We have $a_i b_i>0$. Scaling at $l$ makes the three edges from
+$l$ to $X$ symmetric precisely when the vectors $a$ and $b$ are
+proportional. To see what constrains these vectors, apply \eqref{triangle} after an update at $l$,
 and cancel the common factors from \eqref{root}. Writing $\prod_{\rm cyc}$
 for the product over $(1,2),(2,3),(3,1)$ gives
 \[
  \prod_{\rm cyc}(1-za_i b_j)=\prod_{\rm cyc}(1-zb_i a_j).
 \]
-The linear coefficient says $\sum_{\rm cyc}(a_i b_j-b_i a_j)=0$,
-so the three points $(a_i,b_i)$ are collinear. Dividing the quadratic
-coefficient equality by $\prod_i a_i b_i$ gives the same collinearity
-for $(1/a_i,1/b_i)$.
+The cubic terms cancel. The difference of the two products is
+\[
+ -z\det[a,b,\one]+z^2\Big(\prod_i a_i b_i\Big)
+   \det[a^{-1},b^{-1},\one],
+\]
+where the reciprocals are taken coordinatewise. Both determinants
+vanish, so the three points $(a_i,b_i)$ are collinear, and the
+three points $(1/a_i,1/b_i)$ are collinear as well.
 
 If the $a_i$ are constant, update coordinate $3$. For $i=1,2$ the
 entries joining $i$ and $l$ become
@@ -451,8 +504,10 @@ fails for Rayleigh matrices, even with all principal minors positive.
 
 On specializing $z=s\one$, the coefficient of $t^k s^{N-k}$
 in $Q_A$ is $\det(A+I)\sum_{|S|=k}\mu_A(S)$.
-The multivariate Lorentzian condition imposes additional constraints
-before this specialization.
+Thus identifying the variables retains the rank totals but discards
+the behavior in directions perpendicular to $\one$. In one such
+direction a single quadratic form will rule out both properties in
+Theorem~\ref{example}.
 
 We first relate the two conventions for indexing minors.
 Given any Rayleigh matrix $A$, put $C=A^{-1}$. For $z>0$,
@@ -465,7 +520,10 @@ The first equality gives strictly positive coefficients, so $C$ is a
 $P$-matrix. For distinct $i,j$ the mixed log derivative of $F_C$
 equals that of $F_A$ at $z^{-1}$ times $z_i^{-2}z_j^{-2}$, proving
 that $C$ is Rayleigh. The homogenized generating polynomial of
-$\mu_C$ is exactly $Q_A(t,z)/Q_A(1,\one)$.
+$\mu_C$ is exactly $Q_A(t,z)/Q_A(1,\one)$. In particular, the
+coefficient of $z^S$ in $F_C(z)$ is proportional to $\det A[S]$.
+Passing to the inverse interchanges a subset and its complement
+in the weights.
 
 \subsection{Replacing each coordinate by a block}
 
@@ -485,6 +543,10 @@ Choose positive integers $m_i$ with sum $N$. Define $A$ in blocks by
  A_{ij}=b_{ij}\one_{m_i}\one_{m_j}^\tr\quad(i\ne j).
 \end{equation}
 In particular all individual diagonal entries of $A$ are one.
+Each off-diagonal block is constant. Within block $i$ the
+entries on and below the diagonal are one, while those above it
+are $\rho_i$. This asymmetry will let us change the quadratic form
+in the next subsection while retaining all the Rayleigh inequalities.
 
 \begin{proposition}\label{blockprop}
 Every matrix in \eqref{block} is Rayleigh.
@@ -529,6 +591,11 @@ the corresponding minor equals
 $\det B[S]\prod_{i\in S}\delta_i^{\ell_i-1}>0$, where $S$ indexes
 the nonempty blocks.
 
+Each $\psi_i^{-1}$ in \eqref{factor} depends only on the field
+in block $i$. We can therefore handle a pair in different blocks
+by differentiating $\log\det M$. For a pair in a single block we
+will instead eliminate all the other blocks at once.
+
 For coordinates $a,b$ in distinct blocks $i,j$, differentiation of
 \eqref{factor} gives
 \[
@@ -570,7 +637,7 @@ functions. This proves the required inequalities on the whole orthant.
 \subsection{The quadratic obstruction}
 
 \begin{proof}[Proof of Theorem~\ref{example}]
-For $A=(a_{ij})$ with unit diagonal set $W=(a_{ij}a_{ji})$,
+For a Rayleigh matrix $A=(a_{ij})$ with unit diagonal set $W=(a_{ij}a_{ji})$,
 using individual coordinates. We use the quadratic test in the
 proof of \cite[Theorem~4.15, p.~882]{BH}. For clarity, the Hessian
 of $\partial_t^{N-2}Q_A/(N-2)!$ is
@@ -584,7 +651,10 @@ as follows from the terms with $|S|\le2$ in $Q_A$.
 The Schur complement of the positive leading entry is $J_N/N-W$.
 If $Q_A$ is Lorentzian, every quadratic derivative has at most one
 positive eigenvalue by \cite[the discussion after Theorem~2.25]{BH}.
-Thus necessarily $W-J_N/N\succeq0$.
+Thus necessarily $W-J_N/N\succeq0$. On vectors whose coordinates
+sum to zero this tests $W$ itself. By \eqref{inverse}, $-W$ is
+also the Hessian of $\log F_{A^{-1}}$ at zero. We therefore seek
+a negative direction for $W$ perpendicular to $\one$.
 
 For \eqref{block}, the off-diagonal entries of $W$ are $\rho_i$
 within block $i$ and $b_{ij}^2$ between blocks $i,j$.
@@ -629,9 +699,14 @@ log-concavity in the interior.
 
 \section{A marginal conditioned on the rank}\label{marginal}
 
-The block construction also gives an example concerning the
-conditional distribution within each rank. Here rank means the
-cardinality of the sampled subset.
+For a strongly Rayleigh measure, the conditional probability of any
+increasing event is nondecreasing from one rank to the next whenever
+both ranks have positive mass \cite[Theorem~4.19]{BBL}.
+For general Rayleigh measures even a single inclusion probability
+can decrease, as in \cite[Section~7, Counterexample~2]{BBL} and in the
+eight-point example of Kahn and Neiman \cite[Proposition~29]{KN}.
+Those examples give some subsets weight zero. We show that the same decrease occurs for a measure given by
+strictly positive complementary principal minors.
 
 \begin{proposition}\label{drop}
 There is a real Rayleigh matrix $M$ of order thirteen such that,
@@ -663,7 +738,9 @@ since the change of variables and the multiplier are positive.
 By \eqref{dual}, $M=C^{-1}$ is Rayleigh and the measure of
 \cite{BBL} is $\mu_M(S)=\det C[S]/\det(I+C)$.
 
-Let $F(t,u)=\sum_S \det C[S]\,t^{|S|}u^{\one_{\{e\in S\}}}$.
+To separate the sets of each size into those containing $e$ and
+those omitting it, mark the size by $t$ and the presence of $e$
+by $u$. Let $F(t,u)=\sum_S \det C[S]\,t^{|S|}u^{\one_{\{e\in S\}}}$.
 Write $H_0=1+ut$ and $H_i=(1+t/3)^3$ for $i>0$. For a selection
 meeting exactly the blocks in $T$, with $\ell_i$ coordinates
 in block $i\in T$, the principal-minor formula in the proof of
@@ -757,6 +834,11 @@ A.~Chatterjee, S.~Ghosh, R.~Gurjar and R.~Raj,
 \emph{Characterizing and testing principal minor equivalence of matrices},
 \href{https://arxiv.org/abs/2410.01961v1}{arXiv:2410.01961v1},
 Theorem~1.1.
+\bibitem{KN}
+J.~Kahn and M.~Neiman,
+\emph{Negative correlation and log-concavity},
+\href{https://arxiv.org/abs/0712.3507v3}{arXiv:0712.3507v3},
+Proposition~29.
 \bibitem{Loewy}
 R.~Loewy,
 \emph{Principal minors and diagonal similarity of matrices},
